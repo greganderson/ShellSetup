@@ -21,6 +21,8 @@ Manual:
 * nvim-dap
 * fzf
 * KeePassXC (using whatever tool it suggested, flutter maybe?)
+* arduino-cli
+  - Run this after installing: `mkdir -p ~/.zsh/completions && arduino-cli completion zsh > ~/.zsh/completions/_arduino-cli`
 
 "Run":
 * Ghostty (it installs it)

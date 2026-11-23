@@ -1,3 +1,10 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -108,8 +115,46 @@ fi
 source ~/.gregzshrc
 bindkey -v
 bindkey -M viins 'jk' vi-cmd-mode
+
+fpath=("$HOME/.zsh/completions" $fpath)
 ### END GREG
 
 #autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /opt/homebrew/bin/terraform terraform
 export FZF_DEFAULT_COMMAND="fd --hidden --follow --exclude .git"
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
+
+source <(fzf --zsh)
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+eval "$(direnv hook zsh)"
+
+# opencode
+export PATH=/home/greg/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/greg/.local/bin:$PATH"
+
+. "$HOME/.local/share/../bin/env"
+
+# pnpm
+export PNPM_HOME="/home/greg/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+autoload -U compinit; compinit
+
+# >>> Codex installer >>>
+export PATH="/home/greg/.local/bin:$PATH"
+# <<< Codex installer <<<
