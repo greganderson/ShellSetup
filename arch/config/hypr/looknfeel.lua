@@ -48,3 +48,22 @@
 --     column_width = 0.97,
 --   },
 -- })
+hl.config({
+	decoration = {
+		wobble = {
+			-- enabled = true,
+			-- mesh = 12,
+			-- stiffness = 200,
+			-- damping = 12,
+			-- mass = 1,
+			-- intensity = 0.2,
+			-- value_epsilon = 0.25,
+			-- velocity_epsilon = 2,
+		},
+	},
+})
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
